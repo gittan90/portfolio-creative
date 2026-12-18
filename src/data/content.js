@@ -34,6 +34,7 @@ import fitbit from "../assets/fitbit-pr-2.png";
 import bose1 from "../assets/bose1.png";
 import bose2 from "../assets/bose2.png";
 
+
 import stack1 from "../assets/stack1.png";
 import stack2 from "../assets/stack2.png";
 import stack3 from "../assets/stack3.png";
