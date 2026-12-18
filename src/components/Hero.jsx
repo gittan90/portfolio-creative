@@ -25,14 +25,27 @@ export default function Hero() {
         className="text-[clamp(64px,12.5vw,180px)] font-medium tracking-[-0.06em]"
       />
 
-      <p className="max-w-[540px] overflow-hidden text-xl font-normal leading-[1.35] tracking-[-0.015em] text-ink md:max-w-[680px] md:text-[26px]">
-        <span
-          style={{ animationDelay: `${TEXT_START + 0.12}s` }}
-          className="block animate-reveal motion-reduce:animate-none"
-        >
-          {PROFILE.intro}
-        </span>
-      </p>
+      <div className="max-w-[540px] space-y-5 text-xl font-normal leading-[1.35] tracking-[-0.015em] text-ink md:max-w-[680px] md:text-[26px]">
+        <p className="overflow-hidden">
+          <span
+            style={{ animationDelay: `${TEXT_START + 0.12}s` }}
+            className="block animate-reveal motion-reduce:animate-none"
+          >
+            {PROFILE.introLead}
+            <br />
+            <em className="italic">{PROFILE.introItalic}</em>
+          </span>
+        </p>
+
+        <p className="overflow-hidden">
+          <span
+            style={{ animationDelay: `${TEXT_START + 0.22}s` }}
+            className="block animate-reveal motion-reduce:animate-none"
+          >
+            {PROFILE.introBody}
+          </span>
+        </p>
+      </div>
     </section>
   );
 }
