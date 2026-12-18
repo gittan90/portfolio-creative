@@ -31,8 +31,8 @@ import change from "../assets/change.png";
 
 import fitbitPress from "../assets/fitbit-pr.png";
 import fitbit from "../assets/fitbit-pr-2.png";
-import bose1 from "../assets/bose1.png";
-import bose2 from "../assets/bose2.png";
+import bosehead from "../assets/bose-1.png";
+import bosephones from "../assets/bose-2.png";
 
 
 import stack1 from "../assets/stack1.png";
@@ -194,10 +194,15 @@ export const PROJECTS = [
       desc: "Media monitoring, localized press releases, media relations, event planning, and coordination for global product launches and press events.",
       outcome: null,
       stack: "PRESS RELEASES • EVENT PLANNING • MEDIA RELATIONS • COPYWRITING • SOCIAL MEDIA",
-      media: [fitbitPress, fitbit, bose1, bose2],
-      contain: true,
+      media: [
+        { src: fitbitPress, className: "max-h-[540px] w-auto" },
+        { src: fitbit, className: "max-h-[470px] w-auto" },
+        { src: bosehead, className: "max-h-[470px] w-auto" },
+        { src: bosephones, className: "max-h-[470px] w-auto" },
+      ],
+      naturalSize: true,
       href: null,
-    },  
+    }, 
 ];
 
 export const ABOUT = {

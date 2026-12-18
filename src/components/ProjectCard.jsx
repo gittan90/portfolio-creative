@@ -33,13 +33,13 @@ function Media({ src, title, contain, naturalSize, itemClass, stageClass }) {
       <div
         className={`flex ${
           stageClass || "h-[550px]"
-        } w-full items-center justify-center bg-transparent py-3`}
+        } w-full items-center justify-start bg-transparent py-3`}
       >
         <img
           src={src}
           alt={`${title} showcase`}
           loading="lazy"
-          className={`object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] ${itemClass}`}
+          className={`object-contain object-left transition-transform duration-500 ease-out group-hover:scale-[1.02] ${itemClass}`}
         />
       </div>
     );
@@ -47,12 +47,12 @@ function Media({ src, title, contain, naturalSize, itemClass, stageClass }) {
 
   if (naturalSize) {
     return (
-      <div className="flex w-full items-center justify-center overflow-hidden bg-transparent py-2">
+      <div className="flex w-full items-center justify-start overflow-hidden bg-transparent py-2">
         <img
           src={src}
           alt={`${title} mockup`}
           loading="lazy"
-          className="h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          className="h-auto w-full object-contain object-left transition-transform duration-500 ease-out group-hover:scale-[1.02]"
         />
       </div>
     );
@@ -60,12 +60,12 @@ function Media({ src, title, contain, naturalSize, itemClass, stageClass }) {
 
   if (contain) {
     return (
-      <div className="flex h-full w-full items-center justify-center overflow-hidden">
+      <div className="flex h-full w-full items-center justify-start overflow-hidden">
         <img
           src={src}
           alt={`${title} showcase`}
           loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+          className="h-full w-full object-contain object-left transition-transform duration-500 ease-out group-hover:scale-[1.015]"
         />
       </div>
     );
@@ -162,7 +162,7 @@ export default function ProjectCard({ project, aspectClass = "aspect-[4/3]" }) {
             aria-label={`Next image for ${title}`}
             className={`group relative block ${
               naturalSize ? "" : aspectClass
-            } w-full cursor-pointer overflow-visible bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent`}
+            } w-full cursor-pointer overflow-visible bg-transparent p-0 text-left focus:outline-none`}
           >
             {mediaContent}
           </button>
@@ -184,14 +184,14 @@ export default function ProjectCard({ project, aspectClass = "aspect-[4/3]" }) {
             <button
               type="button"
               onClick={prevSlide}
-              className="cursor-pointer text-body transition-colors hover:text-ink focus-visible:text-accent focus-visible:outline-none"
+              className="cursor-pointer text-body transition-colors hover:text-ink focus:outline-none"
             >
               Prev.
             </button>
             <button
               type="button"
               onClick={nextSlide}
-              className="cursor-pointer font-medium text-ink transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+              className="cursor-pointer font-medium text-ink transition-colors hover:text-accent focus:outline-none"
             >
               Next
             </button>
