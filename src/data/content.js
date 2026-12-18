@@ -184,7 +184,7 @@ export const PROJECTS = [
       href: null,
     },
   
-    {
+    { 
       title: "ANPR Communications",
       category: "PR & Editorial Copy",
       year: "2016–2017",
