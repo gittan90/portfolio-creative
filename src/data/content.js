@@ -193,7 +193,7 @@ export const PROJECTS = [
         "Supporting PR consultants in daily agency work across Swedish and international brands, including Bose and Fitbit.",
       desc: "Media monitoring, localized press releases, media relations, event planning, and coordination for global product launches and press events.",
       outcome: null,
-      stack: "PRESS RELEASES • EVENT PLANNING • MEDIA RELATIONS • COPYWRITING • SOCIAL MEDIA",
+      stack: "PR • EVENT PLANNING • MEDIA RELATIONS • COPYWRITING • SOCIAL MEDIA",
       media: [
         { src: fitbitPress, className: "max-h-[540px] w-auto" },
         { src: fitbit, className: "max-h-[470px] w-auto" },

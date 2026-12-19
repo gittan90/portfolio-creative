@@ -2,6 +2,13 @@ import ProjectCard from "./ProjectCard";
 import { PROJECTS, WORK } from "../data/content";
 
 export default function Work() {
+  const isOddCount = PROJECTS.length % 2 === 1;
+  const lastProject = isOddCount ? PROJECTS[PROJECTS.length - 1] : null;
+  const pairedProjects = isOddCount ? PROJECTS.slice(0, -1) : PROJECTS;
+
+  const leftProjects = pairedProjects.filter((_, index) => index % 2 === 0);
+  const rightProjects = pairedProjects.filter((_, index) => index % 2 === 1);
+
   return (
     <section
       id="work"
@@ -18,33 +25,46 @@ export default function Work() {
         </p>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-y-20 md:grid-cols-2 md:gap-x-16 md:gap-y-28 lg:gap-x-32">
-        {PROJECTS.map((project, index) => {
-          const isRight = index % 2 === 1;
-          const isLastOdd =
-            PROJECTS.length % 2 === 1 && index === PROJECTS.length - 1;
-
-          return (
-            <div
+      {/* Två oberoende kolumner för en äkta Tumblr/Pinterest-känsla */}
+      <div className="flex flex-col gap-y-20 md:flex-row md:items-start md:gap-x-16 lg:gap-x-32">
+        {/* Vänster kolumn */}
+        <div className="flex w-full flex-1 flex-col gap-y-20 md:gap-y-28">
+          {leftProjects.map((project) => (
+            <ProjectCard
               key={project.title}
-              className={
-                isLastOdd
-                  ? "w-full md:col-span-2 md:mx-auto md:max-w-[580px]"
-                  : isRight
-                  ? "w-full md:mt-20"
-                  : "w-full"
+              project={project}
+              aspectClass={
+                project.aspectClass || "aspect-[16/10] max-h-[440px]"
               }
-            >
-              <ProjectCard
-                project={project}
-                aspectClass={
-                  project.aspectClass || "aspect-[16/10] max-h-[440px]"
-                }
-              />
-            </div>
-          );
-        })}
+            />
+          ))}
+        </div>
+
+        {/* Höger kolumn (med din snygga förskjutning nedåt) */}
+        <div className="flex w-full flex-1 flex-col gap-y-20 md:mt-24 md:gap-y-28">
+          {rightProjects.map((project) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              aspectClass={
+                project.aspectClass || "aspect-[16/10] max-h-[440px]"
+              }
+            />
+          ))}
+        </div>
       </div>
+
+      {/* Sista centrerade kortet om antalet projekt är udda */}
+      {lastProject && (
+        <div className="mx-auto mt-20 w-full md:mt-28 md:max-w-[580px]">
+          <ProjectCard
+            project={lastProject}
+            aspectClass={
+              lastProject.aspectClass || "aspect-[16/10] max-h-[440px]"
+            }
+          />
+        </div>
+      )}
     </section>
   );
 }

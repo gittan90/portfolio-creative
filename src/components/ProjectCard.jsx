@@ -33,13 +33,13 @@ function Media({ src, title, contain, naturalSize, itemClass, stageClass }) {
       <div
         className={`flex ${
           stageClass || "h-[550px]"
-        } w-full items-center justify-start bg-transparent py-3`}
+        } w-full items-center justify-center bg-transparent py-3`}
       >
         <img
           src={src}
           alt={`${title} showcase`}
           loading="lazy"
-          className={`object-contain object-left transition-transform duration-500 ease-out group-hover:scale-[1.02] ${itemClass}`}
+          className={`object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] ${itemClass}`}
         />
       </div>
     );
@@ -47,12 +47,12 @@ function Media({ src, title, contain, naturalSize, itemClass, stageClass }) {
 
   if (naturalSize) {
     return (
-      <div className="flex w-full items-center justify-start overflow-hidden bg-transparent py-2">
+      <div className="flex w-full items-center justify-center overflow-hidden bg-transparent py-2">
         <img
           src={src}
           alt={`${title} mockup`}
           loading="lazy"
-          className="h-auto w-full object-contain object-left transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          className="h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
         />
       </div>
     );
@@ -60,12 +60,12 @@ function Media({ src, title, contain, naturalSize, itemClass, stageClass }) {
 
   if (contain) {
     return (
-      <div className="flex h-full w-full items-center justify-start overflow-hidden">
+      <div className="flex h-full w-full items-center justify-center overflow-hidden">
         <img
           src={src}
           alt={`${title} showcase`}
           loading="lazy"
-          className="h-full w-full object-contain object-left transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
         />
       </div>
     );
@@ -162,7 +162,7 @@ export default function ProjectCard({ project, aspectClass = "aspect-[4/3]" }) {
             aria-label={`Next image for ${title}`}
             className={`group relative block ${
               naturalSize ? "" : aspectClass
-            } w-full cursor-pointer overflow-visible bg-transparent p-0 text-left focus:outline-none`}
+            } w-full cursor-pointer overflow-visible bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent`}
           >
             {mediaContent}
           </button>
@@ -176,35 +176,38 @@ export default function ProjectCard({ project, aspectClass = "aspect-[4/3]" }) {
           </div>
         )}
 
-        {hasMultiple && (
-          <div className="mt-6 flex items-center gap-4 text-[13px] tracking-[-0.01em] text-ink">
-            <span className="font-mono tabular-nums text-body">
-              {formatNumber(slideIndex + 1)} / {formatNumber(slides.length)}
-            </span>
-            <button
-              type="button"
-              onClick={prevSlide}
-              className="cursor-pointer text-body transition-colors hover:text-ink focus:outline-none"
-            >
-              Prev.
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              className="cursor-pointer font-medium text-ink transition-colors hover:text-accent focus:outline-none"
-            >
-              Next
-            </button>
-          </div>
-        )}
+        {/* Reserverad radhöjd så rubriker linjerar vågrätt oavsett antal bilder */}
+        <div className="mt-6 flex h-5 items-center gap-4 text-[13px] tracking-[-0.01em] text-ink">
+          {hasMultiple && (
+            <>
+              <span className="font-mono tabular-nums text-body">
+                {formatNumber(slideIndex + 1)} / {formatNumber(slides.length)}
+              </span>
+              <button
+                type="button"
+                onClick={prevSlide}
+                className="cursor-pointer text-body transition-colors hover:text-ink focus-visible:text-accent focus-visible:outline-none"
+              >
+                Prev.
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                className="cursor-pointer font-medium text-ink transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none"
+              >
+                Next
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
       {/* 2. Titel + kategori */}
-      <div className="mb-2 mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="mb-3 mt-5 flex flex-col gap-1">
         <h3 className="text-[26px] font-medium tracking-[-0.03em] md:text-[30px]">
           {title}
         </h3>
-        <Eyebrow as="span" className="shrink-0">
+        <Eyebrow as="span" className="whitespace-normal">
           {category} · {year}
         </Eyebrow>
       </div>
@@ -235,7 +238,16 @@ export default function ProjectCard({ project, aspectClass = "aspect-[4/3]" }) {
       </div>
 
       {/* 4. Stack */}
-      <div>{stack && <Eyebrow className="mt-4">{stack}</Eyebrow>}</div>
+      {stack && (
+        <Eyebrow className="mt-4 flex flex-wrap gap-x-2 gap-y-1">
+          {stack.split(" • ").map((tag, index) => (
+            <span key={tag} className="inline-flex items-center gap-x-2">
+              {index > 0 && <span aria-hidden="true">•</span>}
+              <span>{tag}</span>
+            </span>
+          ))}
+        </Eyebrow>
+      )}
     </article>
   );
 }
